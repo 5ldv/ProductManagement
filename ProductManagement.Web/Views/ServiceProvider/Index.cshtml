@@ -1,0 +1,29 @@
+﻿@model IEnumerable<ProductManagement.Application.DTO_s.ServiceProviderDto>
+
+<h2>Service Providers</h2>
+
+<a class="btn btn-primary mb-3" asp-controller="ServiceProvider" asp-action="Create">Add Service Provider</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Address</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var provider in Model)
+        {
+            <tr>
+                <td>@provider.Id</td>
+                <td>@provider.Name</td>
+                <td>@provider.Phone</td>
+                <td>@provider.Email</td>
+                <td>@provider.Address</td>
+            </tr>
+        }
+    </tbody>
+</table>

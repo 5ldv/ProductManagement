@@ -1,3 +1,6 @@
+using ProductManagement.Application;
+using ProductManagement.Infrastructure;
+
 namespace ProductManagement.Web
 {
     public class Program
@@ -8,6 +11,12 @@ namespace ProductManagement.Web
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            //builder.Services.AddAutoMapper(typeof(IApplicationMarker).Assembly);
+
+            builder.Services.AddApplication();
+
+            builder.Services.AddInfrastructure(builder.Configuration);
 
             var app = builder.Build();
 
