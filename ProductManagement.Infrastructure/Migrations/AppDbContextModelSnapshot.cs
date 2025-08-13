@@ -22,6 +22,38 @@ namespace ProductManagement.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("ServiceProviderId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("isDeleted")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServiceProviderId");
+
+                    b.ToTable("Products");
+                });
+
             modelBuilder.Entity("ProductManagement.Core.Entities.ServiceProvider", b =>
                 {
                     b.Property<int>("Id")
@@ -60,6 +92,22 @@ namespace ProductManagement.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ServiceProviders");
+                });
+
+            modelBuilder.Entity("Product", b =>
+                {
+                    b.HasOne("ProductManagement.Core.Entities.ServiceProvider", "ServiceProvider")
+                        .WithMany("Products")
+                        .HasForeignKey("ServiceProviderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ServiceProvider");
+                });
+
+            modelBuilder.Entity("ProductManagement.Core.Entities.ServiceProvider", b =>
+                {
+                    b.Navigation("Products");
                 });
 #pragma warning restore 612, 618
         }

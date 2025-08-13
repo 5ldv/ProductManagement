@@ -13,6 +13,7 @@ namespace ProductManagement.Application
         {
             services.AddAutoMapper(typeof(DependencyInjection).Assembly);
             services.AddScoped<IServiceProviderService, ServiceProviderService>();
+            services.AddScoped<IProductService, ProductService>();
             return services;
         }
     }

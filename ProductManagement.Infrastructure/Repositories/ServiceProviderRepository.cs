@@ -16,7 +16,7 @@ namespace ProductManagement.Infrastructure.Repositories
 
         public async Task AddAsync(ServiceProvider serviceProvider)
         {
-            await _context.AddAsync(serviceProvider);
+            await _context.ServiceProviders.AddAsync(serviceProvider);
             await _context.SaveChangesAsync();
         }
         public async Task<IEnumerable<ServiceProvider>> GetAllAsync()

@@ -6,7 +6,6 @@ namespace ProductManagement.Core.Entities
     public class ServiceProvider
     {
         public int Id { get; set; }
-
         [Required]
         [MaxLength(100)]
         public string Name { get; set; } = null!;
@@ -23,5 +22,6 @@ namespace ProductManagement.Core.Entities
         public string Address { get; set; } = null!;
         public bool isDeleted { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public IEnumerable<Product> Products { get; set; } = new List<Product>();
     }
 }

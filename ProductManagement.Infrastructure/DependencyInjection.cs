@@ -17,6 +17,7 @@ namespace ProductManagement.Infrastructure
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
             services.AddScoped<IServiceProviderRepository, ServiceProviderRepository>();
+            services.AddScoped<IProductRepository, ProductRepository>();
 
             return services;
         }

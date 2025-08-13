@@ -14,6 +14,7 @@ namespace ProductManagement.Infrastructure.Data
         {
         }
         public DbSet<ServiceProvider> ServiceProviders { get; set; }
+        public DbSet<Product> Products { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

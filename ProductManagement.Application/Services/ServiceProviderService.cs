@@ -22,7 +22,6 @@ namespace ProductManagement.Application.Services
         {
             var serviceProviders = await _serviceProviderRepository.GetAllAsync();
             return _mapper.Map<IEnumerable<ServiceProviderDto>>(serviceProviders);
-
         }
     }
 }

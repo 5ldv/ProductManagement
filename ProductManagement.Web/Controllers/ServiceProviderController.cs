@@ -10,7 +10,8 @@ namespace ProductManagement.Web.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View(await _serviceProvidersService.GetAllAsync());
+            var serviceProviders = await _serviceProvidersService.GetAllAsync();
+            return View(serviceProviders);
         }
         public IActionResult Create()
         {
